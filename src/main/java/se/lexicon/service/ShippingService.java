@@ -11,6 +11,9 @@ public class ShippingService {
     }
 
     public double quote(ShippingRequest req) {
+        if (req.weightKg() < 0) {
+            throw new IllegalArgumentException("Weight cannot be negative: " + req.weightKg());
+        }
         ShippingCostCalculator calc = factory.getCalculator(req);
         return calc.calculate(req);
     }
