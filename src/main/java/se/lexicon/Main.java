@@ -13,17 +13,20 @@ public class Main {
 
             ShippingService shippingService = context.getBean(ShippingService.class);
 
-            ShippingRequest domesticStandardRequest = new ShippingRequest(Destination.DOMESTIC, Speed.STANDARD, 10.0);
-            System.out.println("Shipping cost: " + shippingService.quote(domesticStandardRequest));
+            System.out.println("=== Shipping Cost Calculator ===\n");
 
-            ShippingRequest internationalExpressRequest = new ShippingRequest(Destination.INTERNATIONAL, Speed.EXPRESS, 15.0);
-            System.out.println("Shipping cost: " + shippingService.quote(internationalExpressRequest));
+            printQuote(shippingService, new ShippingRequest(Destination.DOMESTIC, Speed.STANDARD, 10.0));
+            printQuote(shippingService, new ShippingRequest(Destination.INTERNATIONAL, Speed.EXPRESS, 15.0));
+            printQuote(shippingService, new ShippingRequest(Destination.DOMESTIC, Speed.EXPRESS, 8.0));
+            printQuote(shippingService, new ShippingRequest(Destination.INTERNATIONAL, Speed.STANDARD, 12.0));
 
-            ShippingRequest lightDomesticRequest = new ShippingRequest(Destination.DOMESTIC, Speed.STANDARD, 5.0);
-            System.out.println("Shipping cost: " + shippingService.quote(lightDomesticRequest));
-
-            ShippingRequest heavyInternationalExpressRequest = new ShippingRequest(Destination.INTERNATIONAL, Speed.EXPRESS, 20.0);
-            System.out.println("Shipping cost: " + shippingService.quote(heavyInternationalExpressRequest));
+            System.out.println("\n=== End ===");
         }
+    }
+
+    private static void printQuote(ShippingService service, ShippingRequest request) {
+        double cost = service.quote(request);
+        System.out.printf("Destination: %-13s | Speed: %-10s | Weight: %5.1f kg | Cost: %.2f%n",
+                request.destination(), request.speed(), request.weightKg(), cost);
     }
 }
